@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'brand-primary';
+  src: url('/fonts/Nasalization Rg.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  @apply bg-creme text-alpha;
+}
+
+/* Hamburger Menu Animation */
+.menu-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease;
+  transform-origin: 12px 12px;
+  will-change: transform, opacity;
+}
+
+/* Top line → rotates to \ */
+.menu-open .l1 {
+  transform: translateY(5px) rotate(45deg);
+}
+
+/* Middle line → rotates to / */
+.menu-open .l2 {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* Bottom half line → disappears */
+.menu-open .l3 {
+  opacity: 0;
+  transform: translateX(-5px);
+}
+
+/* Hide scrollbar for film strip slider */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Testimonial Carousel Animations */
+@keyframes slide-right-to-left {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-left-to-right {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-right-to-left {
+  animation: slide-right-to-left 4s ease-in-out;
+}
+
+.animate-slide-left-to-right {
+  animation: slide-left-to-right 4s ease-in-out;
+}
+
+/* Infinite Scrolling Testimonials */
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: scroll-left 30s linear infinite;
+}
+
+.animate-slide-right {
+  animation: scroll-right 30s linear infinite;
+}
+
+/* Best Sellers Swiper Pagination */
+.best-sellers-pagination,
+.test-best-sellers-pagination {
+  gap: 4px !important;
+}
+
+.best-sellers-pagination .swiper-pagination-bullet,
+.test-best-sellers-pagination .swiper-pagination-bullet {
+  width: 5px;
+  height: 5px;
+  background: theme('colors.alpha');
+  opacity: 0.25;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all theme('transitionDuration.fast') ease;
+  margin: 0 2px !important;
+}
+
+.best-sellers-pagination .swiper-pagination-bullet-active,
+.test-best-sellers-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+  width: 14px;
+  border-radius: 3px;
+  background: theme('colors.tango');
+}
+
+/* Testimonial Swiper Pagination */
+.testimonial-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: theme('colors.alpha');
+  opacity: 0.2;
+  border-radius: theme('borderRadius.badge');
+  cursor: pointer;
+  transition: all theme('transitionDuration.normal') ease;
+}
+
+.testimonial-pagination .swiper-pagination-bullet-active {
+  opacity: 1;
+  width: 24px;
+  border-radius: theme('borderRadius.button');
+}
+
+/* Modal Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}

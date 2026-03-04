@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pincode Test</title>
+</head>
+<body>
+    <h1>Pincode Lookup Test</h1>
+    <input type="text" id="pincode" placeholder="Enter 6-digit pincode" maxlength="6">
+    <button onclick="lookupPincode()">Lookup</button>
+    <div id="result"></div>
+
+    <script>
+        async function lookupPincode() {
+            const pincode = document.getElementById('pincode').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (pincode.length !== 6) {
+                resultDiv.innerHTML = '<p style="color: red;">Please enter 6 digits</p>';
+                return;
+            }
+            
+            try {
+                const url = `http://localhost:8000/api/v1/pincode/${pincode}/`;
+                console.log('Fetching from:', url);
+                
+                const response = await fetch(url);
+                console.log('Response status:', response.status);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('Data:', data);
+                    resultDiv.innerHTML = `
+                        <p style="color: green;">
+                            District: ${data.district}<br>
+                            State: ${data.state}
+                        </p>
+                    `;
+                } else {
+                    resultDiv.innerHTML = '<p style="color: red;">Pincode not found</p>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+        
+        // Auto-lookup on 6 digits
+        document.getElementById('pincode').addEventListener('input', function(e) {
+            if (e.target.value.length === 6) {
+                lookupPincode();
+            }
+        });
+    </script>
+</body>
+</html>
